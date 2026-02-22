@@ -151,10 +151,14 @@ function M.neovide(state, disable, opts)
 end
 
 function M.diagnostics(state, disable)
-  if disable then
-    vim.diagnostic.disable(0)
+  if vim.fn.has("nvim-0.10") == 1 then
+    vim.diagnostic.enable(not disable, { bufnr = 0 })
   else
-    vim.diagnostic.enable(0)
+    if disable then
+      vim.diagnostic.disable(0)
+    else
+      vim.diagnostic.enable(0)
+    end
   end
 end
 
